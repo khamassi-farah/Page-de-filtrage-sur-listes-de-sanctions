@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REIS KYC - Filtrage Screening</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fbff;
+      --border: #dbe4ee;
+      --border-strong: #c9d5e2;
+      --text: #1b2a3a;
+      --text-soft: #637487;
+      --text-muted: #8a98a8;
+      --navy-900: #0f2942;
+      --navy-800: #163653;
+      --navy-700: #1f4c72;
+      --primary: #1976e8;
+      --primary-dark: #125fbd;
+      --primary-soft: #eaf4ff;
+      --teal: #0f9d94;
+      --teal-soft: #e8fbf8;
+      --success: #1c9b67;
+      --warning: #d98a1f;
+      --warning-soft: #fff4e5;
+      --danger: #d84c4c;
+      --danger-soft: #fdecec;
+      --shadow-sm: 0 8px 24px rgba(16, 42, 67, 0.08);
+      --shadow-md: 0 14px 32px rgba(16, 42, 67, 0.12);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --transition: 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 68px;
+      background: linear-gradient(90deg, var(--navy-900), var(--navy-700));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand small {
+      font-size: 12px;
+      opacity: 0.72;
+      margin-left: 4px;
+      vertical-align: top;
+    }
+
+    .burger {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .topbar-right span {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .page {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+    }
+
+    .breadcrumb {
+      color: var(--text-soft);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #15314d, #1f517d);
+      color: #fff;
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.6;
+      font-size: 15px;
+      max-width: 860px;
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.96);
+    }
+
+    .hero-side {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 18px;
+      align-self: stretch;
+    }
+
+    .hero-side h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .hero-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 20px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card-head h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-head p {
+      margin: 6px 0 0;
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card-body {
+      padding: 18px 22px 22px;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      min-height: 68px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .tab-text {
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
+    .section-block {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+
+    .section-title {
+      background: linear-gradient(90deg, #1976e8, #1f84f6);
+      color: #fff;
+      min-height: 52px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-content {
+      padding: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.5;
+      margin-top: -2px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(25, 118, 232, 0.12);
+    }
+
+    .entity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .entity-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .entity-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .entity-card.active {
+      border-color: #9cc6f7;
+      background: #f4f9ff;
+      box-shadow: 0 10px 24px rgba(25,118,232,0.08);
+    }
+
+    .entity-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .entity-text {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-public {
+      color: #125fbd;
+      background: var(--primary-soft);
+    }
+
+    .badge-private {
+      color: #0d837a;
+      background: var(--teal-soft);
+    }
+
+    .badge-config {
+      color: #a66a12;
+      background: var(--warning-soft);
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .source-item {
+      min-height: 52px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .source-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .source-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--success);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .source-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .source-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .strategy-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .strategy-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fbfdff;
+    }
+
+    .strategy-label {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .strategy-value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      border: 1px solid #cce2ff;
+      background: linear-gradient(180deg, #f8fbff, #ffffff);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .summary-box h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .summary-box p {
+      margin: 0 0 14px;
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(25,118,232,0.22);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(28, 155, 103, 0.22);
+    }
+
+    .side-card {
+      margin-bottom: 16px;
+    }
+
+    .side-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .info-item-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .info-item-value {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .alert-box {
+      border: 1px solid #f1d9b3;
+      background: #fffaf2;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .alert-box h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #a66a12;
+    }
+
+    .alert-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #6f5a2d;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1280px) {
+      .hero,
+      .layout,
+      .field-grid,
+      .entity-grid,
+      .step-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page {
+        padding: 16px 14px 28px;
+      }
+
+      .topbar {
+        padding: 0 14px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="burger">☰</div>
+      <div class="brand">ReisKYC<small>™</small></div>
+    </div>
+    <div class="topbar-right">
+      <span>fr ▾</span>
+      <span>🔔 2 alertes</span>
+      <span>👤 Farah</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb">Accueil / Recherche KYC / Filtrage screening</div>
+
+    <section class="hero">
+      <div>
+        <h1>Recherche sur listes de sanctions</h1>
+        <p>
+          Lancez un screening conforme au périmètre défini pour le client, en visualisant clairement
+          les sources activées, la stratégie de filtrage appliquée et le mode de recherche sélectionné.
+        </p>
+
+        <div class="hero-meta">
+          <span class="chip">Client : BSIC Groupe</span>
+          <span class="chip">Périmètre : Public + Privé</span>
+          <span class="chip">Sources : UE, OFAC, Dow Jones</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <h2>Résumé du screening</h2>
+        <div class="hero-list">
+          <div><span>Mode configuré</span><strong>Client spécifique</strong></div>
+          <div><span>Listes publiques</span><strong>3 actives</strong></div>
+          <div><span>Listes privées</span><strong>1 active</strong></div>
+          <div><span>Type de recherche</span><strong>Par nom</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 20px;">
+      <div class="card-head">
+        <div>
+          <h3>Parcours de recherche</h3>
+          <p>Suivez les étapes de configuration avant de lancer le screening.</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="step-grid">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-title">Mode de recherche</div>
+            <div class="step-text">Choisir entre recherche par nom ou par identifiant.</div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-title">Type d’entité</div>
+            <div class="step-text">Préciser la nature de l’entité à filtrer.</div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-title">Sources activées</div>
+            <div class="step-text">Contrôler les listes effectivement interrogées.</div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-title">Critères</div>
+            <div class="step-text">Renseigner les données utiles pour le screening.</div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-title">Validation</div>
+            <div class="step-text">Vérifier le résumé avant lancement de la recherche.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Configuration de la recherche</h3>
+              <p>Définissez le mode de recherche, l’entité ciblée et les critères de screening.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="tabs">
+              <div class="tab active">
+                <div class="tab-title">Recherche par nom</div>
+                <div class="tab-text">À utiliser pour le screening nominatif des personnes ou entités.</div>
+              </div>
+              <div class="tab">
+                <div class="tab-title">Recherche par identifiant</div>
+                <div class="tab-text">À utiliser pour des références précises : numéro, document, ID connu.</div>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-title">Type d’entité</div>
+              <div class="section-content">
+                <div class="entity-grid">
+                  <div class="entity-card active">
+                    <div class="entity-title">Personne physique</div>
+                    <div class="entity-text">Individu identifié nominativement.</div>
+                  </div>
+                  <div class="entity-card">
+                    <div class="entity-title">Personne morale</div>
+                    <div class="entity-text">Entreprise, organisation ou institution.</div>
+                  </div>
+                  <div class="entity-card">
+                    <div class="entity-title">Personne inconnue</div>
+                    <div class="entity-text">Entité non qualifiée ou insuffisamment caractérisée.</div>
+                  </div>
+                  <div class="entity-card">
+                    <div class="entity-title">Véhicule</div>
+                    <div class="entity-text">Navire, avion, immatriculation ou moyen identifié.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-title">Critères de recherche</div>
+              <div class="section-content">
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="nom">Nom / Dénomination *</label>
+                    <input id="nom" type="text" placeholder="Saisir le nom de la personne ou de l’entité..." />
+                    <div class="hint">Le nom saisi sera recherché sur l’ensemble des listes activées pour ce client.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="pays">Pays / Juridiction</label>
+                    <select id="pays">
+                      <option value="">Sélectionner un pays</option>
+                      <option>Tunisie</option>
+                      <option>France</option>
+                      <option>Luxembourg</option>
+                      <option>Qatar</option>
+                    </select>
+                    <div class="hint">Permet d’affiner la pertinence des résultats lorsque l’information est disponible.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="alias">Alias / Autre nom</label>
+                    <input id="alias" type="text" placeholder="Alias, nom alternatif, translittération..." />
+                  </div>
+
+                  <div class="field">
+                    <label for="date-naissance">Date de naissance / création</label>
+                    <input id="date-naissance" type="text" placeholder="JJ/MM/AAAA" />
+                  </div>
+
+                  <div class="field full">
+                    <label for="notes">Contexte de la recherche</label>
+                    <textarea id="notes" placeholder="Préciser le contexte : onboarding, revue périodique, alerte, demande métier, etc."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h4>Résumé avant exécution</h4>
+              <p>Vérifiez les paramètres clés avant de lancer la recherche.</p>
+
+              <div class="summary-list">
+                <div class="summary-item">
+                  <span>Mode</span>
+                  <strong>Recherche par nom</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Type d’entité</span>
+                  <strong>Personne physique</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Sources</span>
+                  <strong>UE, OFAC, Dow Jones</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Configuration</span>
+                  <strong>Client spécifique • Public + Privé</strong>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-secondary">Réinitialiser</button>
+                <button class="btn btn-success">Lancer la recherche</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div>
+        <article class="card side-card">
+          <div class="card-head">
+            <div>
+              <h3>Périmètre actif</h3>
+              <p>Visibilité sur les listes et la configuration appliquées pour ce client.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="badge-list" style="margin-bottom: 16px;">
+              <span class="badge badge-public">Listes publiques</span>
+              <span class="badge badge-private">Listes privées</span>
+              <span class="badge badge-config">Configuration client spécifique</span>
+            </div>
+
+            <div class="source-list">
+              <div class="source-item">
+                <div class="source-left">
+                  <div class="source-check">✓</div>
+                  <div>
+                    <div class="source-title">Union Européenne (UE)</div>
+                    <div class="source-text">Liste publique active pour ce client</div>
+                  </div>
+                </div>
+                <div class="source-tag">Public</div>
+              </div>
+
+              <div class="source-item">
+                <div class="source-left">
+                  <div class="source-check">✓</div>
+                  <div>
+                    <div class="source-title">OFAC</div>
+                    <div class="source-text">Liste publique active pour ce client</div>
+                  </div>
+                </div>
+                <div class="source-tag">Public</div>
+              </div>
+
+              <div class="source-item">
+                <div class="source-left">
+                  <div class="source-check">✓</div>
+                  <div>
+                    <div class="source-title">Dow Jones</div>
+                    <div class="source-text">Provider privé activé via contrat client</div>
+                  </div>
+                </div>
+                <div class="source-tag">Privé</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card side-card">
+          <div class="card-head">
+            <div>
+              <h3>Stratégie de filtrage appliquée</h3>
+              <p>Paramètres techniques influençant la recherche.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="strategy-list">
+              <div class="strategy-item">
+                <div class="strategy-label">Recherche floue</div>
+                <div class="strategy-value">Activée</div>
+              </div>
+              <div class="strategy-item">
+                <div class="strategy-label">Alias inclus</div>
+                <div class="strategy-value">Oui</div>
+              </div>
+              <div class="strategy-item">
+                <div class="strategy-label">Translittération</div>
+                <div class="strategy-value">Activée</div>
+              </div>
+              <div class="strategy-item">
+                <div class="strategy-label">Seuil de similarité</div>
+                <div class="strategy-value">85%</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card side-card">
+          <div class="card-head">
+            <div>
+              <h3>Informations utiles</h3>
+              <p>Repères métier avant exécution du screening.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-item-label">Client</div>
+                <div class="info-item-value">BSIC Groupe</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Mode de paramétrage</div>
+                <div class="info-item-value">Configuration dédiée client</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Couverture active</div>
+                <div class="info-item-value">Listes publiques + provider privé</div>
+              </div>
+            </div>
+
+            <div class="alert-box" style="margin-top: 16px;">
+              <h4>Point d’attention</h4>
+              <p>
+                Les résultats affichés dépendront du périmètre activé pour ce client.
+                Toute absence de correspondance doit être interprétée à la lumière des sources réellement configurées.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
